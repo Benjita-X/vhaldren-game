@@ -375,6 +375,26 @@ namespace Vhaldren.Gameplay.Magic
             return false;
         }
 
+        /// <summary>
+        /// Combate en plano: si un enemigo esta en la linea de tiro vista desde arriba y se
+        /// ve en linea recta, el proyectil se inclina hacia el aunque este mas alto o mas
+        /// bajo. Sin objetivo sale horizontal, como antes.
+        /// </summary>
+        internal Vector3 BoltHeading(SpellDefinition spell, Vector3 planarDirection)
+        {
+            Vector3 start = CastOrigin() + planarDirection * 0.6f;
+            if (spell != null && CombatPlane.TryFindTarget(start, planarDirection, spell.Range,
+                    Mathf.Max(0.05f, spell.Radius * SpellProjectile.HitRadiusFactor),
+                    CombatPlane.DefaultVerticalReach, Physics.DefaultRaycastLayers, transform, null,
+                    out CombatPlane.Target target))
+            {
+                Vector3 toTarget = target.AimPoint - start;
+                if (toTarget.sqrMagnitude > 0.0001f)
+                    return toTarget.normalized;
+            }
+            return planarDirection;
+        }
+
         private IEnumerator Execute(SpellDefinition spell, float power, Vector3 aim)
         {
             Color tint = SpellCatalog.SchoolColor(spell.School);
@@ -402,7 +422,8 @@ namespace Vhaldren.Gameplay.Magic
                     }
                     if (hand != null)
                         hand.Release(direction);
-                    SpellProjectile.Launch(this, spell, power, CastOrigin() + direction * 0.6f, direction);
+                    SpellProjectile.Launch(this, spell, power, CastOrigin() + direction * 0.6f,
+                        BoltHeading(spell, direction));
                     break;
 
                 case SpellDelivery.Nova:
