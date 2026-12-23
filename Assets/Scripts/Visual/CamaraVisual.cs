@@ -116,7 +116,7 @@ namespace Vhaldren.Gameplay.Visual
             cielo.SetFloat("_Noche", noche);
             // La luna se ve baja, sobre las montañas; la luz viene del mismo lado pero mas alta.
             Vector3 haciaLuna = astro != null ? -astro.transform.forward : new Vector3(0f, 0.4f, 1f);
-            haciaLuna.y = Mathf.Lerp(haciaLuna.y, 0.30f, noche);
+            haciaLuna.y = Mathf.Lerp(haciaLuna.y, 0.085f, noche);
             cielo.SetVector("_LunaDir", haciaLuna.normalized);
         }
 

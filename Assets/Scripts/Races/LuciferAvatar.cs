@@ -47,6 +47,7 @@ namespace Vhaldren.Gameplay.Races
         private Transform rig;
         private Transform left;
         private Transform right;
+        private AlaCaida alaIzq, alaDer;
         private Quaternion leftRest = Quaternion.identity;
         private Quaternion rightRest = Quaternion.identity;
         private float rigTilt;
@@ -175,7 +176,15 @@ namespace Vhaldren.Gameplay.Races
             rig = new GameObject("Alas de Lucifer — sin colision").transform;
             rig.SetParent(yawSource, false);
 
-            GameObject prefab = Resources.Load<GameObject>(WingPrefabPath);
+            alaIzq = AlaCaida.Crear(rig, LeftWingName, false);
+            alaDer = alaIzq != null ? AlaCaida.Crear(rig, RightWingName, true) : null;
+            if (alaIzq != null && alaDer != null)
+            {
+                left = alaIzq.transform;
+                right = alaDer.transform;
+                authored = true;
+            }
+            GameObject prefab = authored ? null : Resources.Load<GameObject>(WingPrefabPath);
             if (prefab != null)
             {
                 GameObject wings = Instantiate(prefab, rig, false);
@@ -250,6 +259,14 @@ namespace Vhaldren.Gameplay.Races
 
             Place();
             WingAngles(openness, flapPhase, flap, breath, out float sweep, out float droop);
+            if (alaIzq != null && alaDer != null)
+            {
+                // Estas alas ya se pliegan solas: aquí queda solo el respiro y el aleteo.
+                alaIzq.Poner(openness, 1f);
+                alaDer.Poner(openness, restored);
+                sweep -= Mathf.Lerp(FoldedSweep, OpenSweep, openness);
+                droop -= Mathf.Lerp(FoldedDroop, OpenDroop, openness);
+            }
             if (left != null)
                 left.localRotation = leftRest * WingPose(true, sweep, droop);
             if (right != null)

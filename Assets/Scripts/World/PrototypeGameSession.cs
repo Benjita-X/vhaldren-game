@@ -20,7 +20,7 @@ namespace Vhaldren.Gameplay.World
     {
         /// <summary>Camara cenital de accion del mundo: inclinacion hacia abajo, en grados.</summary>
         public const float ActionCameraPitch = 54f;
-        private const float ActionCameraNearPitch = 31f;
+        private const float ActionCameraNearPitch = 12f;   // con la rueda al máximo se ven el horizonte y la luna
         private const float WorldFirstHour = 20.2f;
         /// <summary>Campo de vision vertical estrecho: aspecto casi isometrico.</summary>
         public const float ActionCameraFieldOfView = 40f;

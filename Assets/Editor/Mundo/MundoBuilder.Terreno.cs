@@ -296,9 +296,10 @@ namespace Vhaldren.EditorTools.Mundo
                     }
                     // manchas de bosque y claros
                     float mancha = MundoGeo.Smooth((T.Ruido(x, z, 0.007f) + 0.12f) * 2.6f);
-                    float p = dens * (0.35f + 1.1f * mancha);
+                    float p = dens * (0.6f + 1.5f * mancha);
                     if (dLugar < 14f) p *= 0.3f;
-                    if (dCamino < 8f) p *= 0.5f;
+                    if (dCamino < 5.5f) p *= 0.5f;
+                    else if (dCamino < 22f) p = Mathf.Max(p * 1.5f, Mathf.Min(0.09f, dens * 3f));   // arboledas que enmarcan el camino
                     string especie = null;
                     if (roll < p)
                     {

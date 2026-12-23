@@ -377,8 +377,12 @@ namespace Vhaldren.Gameplay.Player
 
             Ray ray = viewCamera.ScreenPointToRay(pointer);
             Plane plane = new Plane(Vector3.up, transform.position);
-            return plane.Raycast(ray, out float distance)
-                ? ResolveFacing(transform.position, ray.GetPoint(distance), currentFacing, aimDeadZone)
+            if (plane.Raycast(ray, out float distance))
+                return ResolveFacing(transform.position, ray.GetPoint(distance), currentFacing, aimDeadZone);
+            // Cursor sobre el cielo (cámara baja): se mira hacia ese lado del horizonte.
+            Vector3 horizonte = new Vector3(ray.direction.x, 0f, ray.direction.z);
+            return horizonte.sqrMagnitude > 0.0001f
+                ? ResolveFacing(transform.position, transform.position + horizonte.normalized * 20f, currentFacing, aimDeadZone)
                 : currentFacing;
         }
 

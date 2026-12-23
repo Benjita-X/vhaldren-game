@@ -154,7 +154,7 @@ namespace Vhaldren.Gameplay.World
                 sun.color = Color.Lerp(night, sunColor, daylight);
                 // La luna queda al fondo del encuadre: recorta siluetas y deja ver el relieve.
                 float progress = Mathf.Repeat(hour - NightStart, 24f) / Mathf.Repeat(NightEnd - NightStart, 24f);
-                Quaternion moon = Quaternion.Euler(42f, Mathf.Lerp(128f, 205f, Mathf.Clamp01(progress)), 0f);
+                Quaternion moon = Quaternion.Euler(42f, Mathf.Lerp(158f, 205f, Mathf.Clamp01(progress)), 0f);
                 Quaternion day = Quaternion.Euler(60f, hour / 24f * 360f, 0f);
                 sun.transform.rotation = Quaternion.Slerp(moon, day, Mathf.SmoothStep(0f, 1f, daylight));
             }

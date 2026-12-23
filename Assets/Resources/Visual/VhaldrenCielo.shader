@@ -30,8 +30,8 @@ Shader "Vhaldren/Cielo"
                 float h = frac(sin(dot(celda, float3(12.9898, 78.233, 37.719))) * 43758.5453);
                 c += step(0.9965, h) * saturate(d.y * 3) * _Noche * (0.35 + 0.35 * sin(_Time.y * 2 + h * 900));
                 float a = dot(d, normalize(_LunaDir.xyz));
-                float disco = smoothstep(0.99925, 0.99945, a);
-                float halo = pow(saturate(a), 260) * 0.55 + pow(saturate(a), 22) * 0.16;
+                float disco = smoothstep(0.99955, 0.99970, a);
+                float halo = pow(saturate(a), 900) * 0.8 + pow(saturate(a), 120) * 0.30 + pow(saturate(a), 14) * 0.18;
                 c += _Luna.rgb * (disco * 2.2 + halo) * _Noche;
                 return half4(c, 1);
             }
