@@ -188,7 +188,15 @@ namespace Vhaldren.EditorTools.Mundo
 
         private static float Rand(float a, float b) => a + (float)rng.NextDouble() * (b - a);
 
-        private static System.Random Semilla(string id) => new System.Random(id == null ? 7 : id.GetHashCode() & 0x7fffffff);
+        private static System.Random Semilla(string id) => new System.Random(id == null ? 7 : Huella(id));
+
+        /// <summary>Número fijo para un texto: el mapa sale igual en cualquier computador.</summary>
+        private static int Huella(string s)
+        {
+            uint h = 2166136261;
+            unchecked { foreach (char c in s) h = (h ^ c) * 16777619; }
+            return (int)(h & 0x7fffffff);
+        }
 
         /// <summary>Instancia un modelo del kit apoyado en el suelo. Devuelve null si no hay modelo.</summary>
         private static GameObject Poner(Transform padre, Vector3 pos, float yaw, float escala, params string[] modelos)

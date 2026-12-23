@@ -249,7 +249,7 @@ namespace Vhaldren.EditorTools.Mundo
                 {
                     // "arbol_muerto" -> arbol_muerto_a / _b ; "pino_nevado" -> pino_nevado_a ...
                     List<GameObject> fam = K.Familia(nombre + "_");
-                    if (fam.Count > 0) p = fam[Math.Abs(nombre.GetHashCode()) % fam.Count];
+                    if (fam.Count > 0) p = fam[Huella(nombre) % fam.Count];
                 }
                 if (p == null || p.GetComponent<MeshRenderer>() == null) { pi[nombre] = -1; return -1; }
                 pi[nombre] = protos.Count;
@@ -315,7 +315,7 @@ namespace Vhaldren.EditorTools.Mundo
                         string[] deco = Decoracion(regs[dom].bioma);
                         especie = deco[(int)(rollTipo * deco.Length) % deco.Length];
                     }
-                    if (especie == null) continue;
+                    if (especie == null || DistanciaCruce(new Vector2(x, z)) < 14f) continue;   // puentes despejados
                     int proto = Proto(especie);
                     if (proto < 0) continue;
                     float esc = 0.78f + (float)r.NextDouble() * 0.55f;
@@ -440,12 +440,13 @@ namespace Vhaldren.EditorTools.Mundo
                     float mancha = MundoGeo.Smooth((T.Ruido(x, z, 0.03f) + 0.3f) * 2.2f);
                     float hojas = MundoGeo.Smooth((T.Ruido(x + 510f, z - 220f, 0.045f) + 0.05f) * 3f);
                     float flor = MundoGeo.Smooth((T.Ruido(x - 330f, z + 90f, 0.05f) - 0.08f) * 4f);
-                    float borde = MundoGeo.Smooth(1f - (dc - 0.7f) / 7f);
+                    float borde = MundoGeo.Smooth(1f - (dc - 0.7f) / 11f);
                     float pisado = de < 0f ? MundoGeo.Smooth(1f + (de + 4f) / 14f) * 0.55f : 1f; // plazas despejadas
                     for (int i = 0; i < m.Length; i++)
                     {
                         if (m[i] <= 0f) continue;
-                        float f = i < 4 ? 0.25f + mancha : i < 7 ? hojas * 0.8f + borde * 1.5f : flor * 1.5f + borde * 0.5f;
+                        // junto al camino mandan los hojones, helechos y flores; el pasto alto queda detrás
+                        float f = i < 4 ? (0.25f + mancha) * (1f - 0.8f * borde) : i < 7 ? hojas * 1.0f + borde * 4.2f : flor * 1.6f + borde * 2.2f;
                         capa[i][zi, xi] = Math.Min(12, (int)(m[i] * f * pisado + rr.NextDouble()));
                     }
                 }

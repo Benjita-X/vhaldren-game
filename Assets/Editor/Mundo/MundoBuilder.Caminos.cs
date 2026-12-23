@@ -55,6 +55,7 @@ namespace Vhaldren.EditorTools.Mundo
             {
                 fuego = ((GameObject)PrefabUtility.InstantiatePrefab(llama, g.transform)).transform;
                 fuego.localPosition = new Vector3(0f, 1.72f, 0f);
+                fuego.localScale *= 0.74f;
                 Lejano(fuego.gameObject, 0.012f);
             }
             LuzEn(g.transform, new Vector3(0f, 2.5f, 0f), LuzFuego, 13f, 2.1f, fuego, 0.35f);
@@ -324,6 +325,16 @@ namespace Vhaldren.EditorTools.Mundo
                 }
             Junto(9, -6.4f, 82f, 1f, 0f, "murete_musgo"); Junto(9, 6.6f, 97f, 1f, 0f, "murete_musgo");
             Junto(19, 7.4f, 84f, 1.05f, 0f, "murete_musgo"); Junto(19, -7.2f, 98f, 0.95f, 0f, "murete_musgo");
+            // Peñascos que cierran el paso a los lados del primer portal, como en la imagen meta.
+            string[] pe = { "risco_musgo_a", "risco_musgo_b", "risco_musgo_c" };
+            for (int e = -1; e <= 1; e += 2)
+            {
+                Junto(28, e * 11.5f, 180f + e * 8f, 0.62f, 0f, pe[e < 0 ? 0 : 1]);
+                Junto(26, e * 17.5f, 180f + e * 28f, 0.66f, 0f, pe[e < 0 ? 1 : 0]);
+                Junto(20, e * 21.5f, 180f + e * 62f, 0.55f, 0f, pe[2]);
+                Junto(23, e * 9.2f, e * 40f, 1.5f, 0f, e < 0 ? "piedra_musgo_a" : "piedra_musgo_b");
+                Junto(21, e * 12.4f, e * 130f, 1.9f, 0f, e < 0 ? "piedra_musgo_c" : "piedra_musgo_a");
+            }
             Junto(40, 5.6f, 35f, 1f, 14f, "carreta");
             Junto(43, 5f, 20f, 1f, 0f, "caja"); Junto(44, 6.3f, 70f, 0.8f, 0f, "caja"); Junto(42, 7.4f, 5f, 1f, 0f, "barril"); Junto(38, 4.4f, 0f, 0.9f, 84f, "barril");
             Junto(52, -5.8f, 90f, 1f, 0f, "empalizada", "valla"); Junto(56, -5.4f, 72f, 1f, 0f, "empalizada", "valla");
