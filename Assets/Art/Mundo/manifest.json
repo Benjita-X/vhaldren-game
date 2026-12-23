@@ -3120,6 +3120,883 @@
     "ala_izq@(-0.12,0.00,-0.12)"
    ],
    "orientacion": "Raiz vacia en el suelo (monturas) o en el punto de anclaje (alas). Mira hacia +Z de Unity (-Y en Blender). Exportado SIN bake_space_transform: en Unity la raiz trae una rotacion de -90 en X (aprox -89.98) y los hijos tienen ejes locales de Blender: X local = lateral (izquierda del animal en -X de Unity... ver notas), Z local = arriba, Y local = hacia atras. Recomendado: activar 'Bake Axis Conversion' en el importador del FBX para que raiz e hijos queden sin rotacion con ejes de Unity (X derecha, Y arriba, Z adelante). Patas: girar sobre el eje lateral (X). Alas: aleteo = girar sobre el eje adelante-atras (Z de Unity con Bake Axis Conversion; Y local sin ella)."
+  },
+  {
+   "nombre": "planta_hojon_a",
+   "archivo": "Modelos/planta_hojon_a.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    1.78,
+    0.58,
+    1.92
+   ],
+   "tris": 110,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.02,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "planta_hojon_b",
+   "archivo": "Modelos/planta_hojon_b.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    1.36,
+    0.48,
+    1.4
+   ],
+   "tris": 80,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.02,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "helecho_denso",
+   "archivo": "Modelos/helecho_denso.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    2.0,
+    0.26,
+    2.05
+   ],
+   "tris": 126,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.04,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "mata_verde",
+   "archivo": "Modelos/mata_verde.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    1.15,
+    0.6,
+    1.1
+   ],
+   "tris": 45,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "mata_dorada",
+   "archivo": "Modelos/mata_dorada.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    1.33,
+    0.65,
+    1.15
+   ],
+   "tris": 45,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "mata_lunar",
+   "archivo": "Modelos/mata_lunar.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    1.3,
+    0.63,
+    0.93
+   ],
+   "tris": 45,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "mata_otono",
+   "archivo": "Modelos/mata_otono.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    1.21,
+    0.55,
+    1.07
+   ],
+   "tris": 45,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "flores_blancas",
+   "archivo": "Modelos/flores_blancas.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    0.93,
+    0.46,
+    0.68
+   ],
+   "tris": 144,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "flores_amarillas",
+   "archivo": "Modelos/flores_amarillas.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    0.9,
+    0.49,
+    0.84
+   ],
+   "tris": 144,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "flores_lunares",
+   "archivo": "Modelos/flores_lunares.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    0.74,
+    0.49,
+    1.0
+   ],
+   "tris": 144,
+   "materiales": [
+    "Planta"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "borde_denso",
+   "archivo": "Modelos/borde_denso.fbx",
+   "categoria": "vegetacion_suelo",
+   "dims": [
+    2.66,
+    0.54,
+    2.1
+   ],
+   "tris": 362,
+   "materiales": [
+    "Planta",
+    "Piedra_musgo"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "arbol_teal",
+   "archivo": "Modelos/arbol_teal.fbx",
+   "categoria": "arbol",
+   "dims": [
+    6.02,
+    7.41,
+    6.57
+   ],
+   "tris": 1480,
+   "materiales": [
+    "Corteza",
+    "Planta"
+   ],
+   "colisor": "capsula",
+   "radio": 0.45,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.35,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "arbol_rojizo",
+   "archivo": "Modelos/arbol_rojizo.fbx",
+   "categoria": "arbol",
+   "dims": [
+    6.61,
+    6.72,
+    6.01
+   ],
+   "tris": 1480,
+   "materiales": [
+    "Corteza",
+    "Planta"
+   ],
+   "colisor": "capsula",
+   "radio": 0.45,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.34,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "arbol_ambar",
+   "archivo": "Modelos/arbol_ambar.fbx",
+   "categoria": "arbol",
+   "dims": [
+    6.51,
+    7.14,
+    6.18
+   ],
+   "tris": 1480,
+   "materiales": [
+    "Corteza",
+    "Planta"
+   ],
+   "colisor": "capsula",
+   "radio": 0.45,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.35,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "arbol_lunar",
+   "archivo": "Modelos/arbol_lunar.fbx",
+   "categoria": "arbol",
+   "dims": [
+    6.69,
+    7.19,
+    5.67
+   ],
+   "tris": 1480,
+   "materiales": [
+    "Corteza_palida",
+    "Planta"
+   ],
+   "colisor": "capsula",
+   "radio": 0.45,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.33,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "brasero_piedra",
+   "archivo": "Modelos/brasero_piedra.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    1.31,
+    2.29,
+    1.35
+   ],
+   "tris": 456,
+   "materiales": [
+    "Piedra_musgo",
+    "Hierro",
+    "Brasa",
+    "Carbon"
+   ],
+   "colisor": "capsula",
+   "radio": 0.5,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.42,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "llama_grande",
+   "archivo": "Modelos/llama_grande.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    0.63,
+    1.32,
+    0.54
+   ],
+   "tris": 300,
+   "materiales": [
+    "Fuego_llama",
+    "Fuego_nucleo"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.06,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "farol_alto",
+   "archivo": "Modelos/farol_alto.fbx",
+   "categoria": "poblado",
+   "dims": [
+    2.26,
+    4.57,
+    0.82
+   ],
+   "tris": 748,
+   "materiales": [
+    "Piedra_musgo",
+    "Hierro",
+    "Luz_calida",
+    "Tela_teal",
+    "Cobre"
+   ],
+   "colisor": "capsula",
+   "radio": 0.45,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.32,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "farol_muro",
+   "archivo": "Modelos/farol_muro.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    0.48,
+    0.93,
+    0.88
+   ],
+   "tris": 228,
+   "materiales": [
+    "Hierro",
+    "Luz_calida"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.78,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "pilar_camino",
+   "archivo": "Modelos/pilar_camino.fbx",
+   "categoria": "ruina",
+   "dims": [
+    1.18,
+    4.8,
+    1.2
+   ],
+   "tris": 548,
+   "materiales": [
+    "Piedra_musgo",
+    "Tela_teal",
+    "Cobre"
+   ],
+   "colisor": "capsula",
+   "radio": 0.6,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.42,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "puerta_luna",
+   "archivo": "Modelos/puerta_luna.fbx",
+   "categoria": "ruina",
+   "dims": [
+    21.99,
+    14.94,
+    2.62
+   ],
+   "tris": 4248,
+   "materiales": [
+    "Piedra_musgo",
+    "Tela_teal",
+    "Cobre",
+    "Hierro"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.65,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "murete_musgo",
+   "archivo": "Modelos/murete_musgo.fbx",
+   "categoria": "ruina",
+   "dims": [
+    6.37,
+    1.39,
+    1.62
+   ],
+   "tris": 452,
+   "materiales": [
+    "Piedra_musgo"
+   ],
+   "colisor": "caja",
+   "radio": 0,
+   "tamano": [
+    6.37,
+    0.9899999999999999,
+    1.62
+   ],
+   "base_y": -0.43,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "cartel_farol",
+   "archivo": "Modelos/cartel_farol.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    2.14,
+    3.0,
+    1.42
+   ],
+   "tris": 240,
+   "materiales": [
+    "Madera_oscura",
+    "Piedra_musgo",
+    "Madera",
+    "Hierro",
+    "Luz_calida"
+   ],
+   "colisor": "capsula",
+   "radio": 0.5,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.3,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "losas_a",
+   "archivo": "Modelos/losas_a.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    4.16,
+    0.31,
+    3.34
+   ],
+   "tris": 297,
+   "materiales": [
+    "Losa"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.18,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "losas_b",
+   "archivo": "Modelos/losas_b.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    3.97,
+    0.3,
+    3.52
+   ],
+   "tris": 287,
+   "materiales": [
+    "Losa"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.18,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "losas_c",
+   "archivo": "Modelos/losas_c.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    3.6,
+    0.3,
+    2.41
+   ],
+   "tris": 231,
+   "materiales": [
+    "Losa"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.17,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "piedra_musgo_a",
+   "archivo": "Modelos/piedra_musgo_a.fbx",
+   "categoria": "roca",
+   "dims": [
+    2.22,
+    1.16,
+    1.76
+   ],
+   "tris": 320,
+   "materiales": [
+    "Roca_musgo"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "piedra_musgo_b",
+   "archivo": "Modelos/piedra_musgo_b.fbx",
+   "categoria": "roca",
+   "dims": [
+    3.64,
+    1.54,
+    2.82
+   ],
+   "tris": 320,
+   "materiales": [
+    "Roca_musgo"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "piedra_musgo_c",
+   "archivo": "Modelos/piedra_musgo_c.fbx",
+   "categoria": "roca",
+   "dims": [
+    1.58,
+    0.53,
+    0.98
+   ],
+   "tris": 40,
+   "materiales": [
+    "Roca_musgo"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": 0.0,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "risco_musgo_a",
+   "archivo": "Modelos/risco_musgo_a.fbx",
+   "categoria": "acantilado",
+   "dims": [
+    17.12,
+    13.45,
+    10.63
+   ],
+   "tris": 5440,
+   "materiales": [
+    "Roca_musgo"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -1.52,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "risco_musgo_b",
+   "archivo": "Modelos/risco_musgo_b.fbx",
+   "categoria": "acantilado",
+   "dims": [
+    13.2,
+    17.07,
+    8.97
+   ],
+   "tris": 4160,
+   "materiales": [
+    "Roca_musgo"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -1.93,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "risco_musgo_c",
+   "archivo": "Modelos/risco_musgo_c.fbx",
+   "categoria": "acantilado",
+   "dims": [
+    20.03,
+    9.65,
+    10.61
+   ],
+   "tris": 6720,
+   "materiales": [
+    "Roca_musgo"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -1.27,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "puente_arco",
+   "archivo": "Modelos/puente_arco.fbx",
+   "categoria": "poblado",
+   "dims": [
+    20.25,
+    28.5,
+    6.17
+   ],
+   "tris": 8136,
+   "materiales": [
+    "Piedra_musgo",
+    "Losa",
+    "Hierro",
+    "Luz_calida"
+   ],
+   "colisor": "malla",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -25.05,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
+  },
+  {
+   "nombre": "cristal_lunar",
+   "archivo": "Modelos/cristal_lunar.fbx",
+   "categoria": "decoracion",
+   "dims": [
+    1.29,
+    2.94,
+    1.35
+   ],
+   "tris": 300,
+   "materiales": [
+    "Cristal_lunar",
+    "Roca_musgo"
+   ],
+   "colisor": "ninguno",
+   "radio": 0,
+   "tamano": [
+    0,
+    0,
+    0
+   ],
+   "base_y": -0.27,
+   "notas": "Kit de la imagen meta (Tools/Blender/kit_meta.py)",
+   "jerarquia": [],
+   "orientacion": ""
   }
  ],
  "materiales": [

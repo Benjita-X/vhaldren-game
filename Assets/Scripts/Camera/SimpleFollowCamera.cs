@@ -75,6 +75,8 @@ namespace Vhaldren.Gameplay.CameraSystem
         // Alejamiento extra por encima del zoom (1 = sin cambio). Lo piden monturas y vuelo.
         private float targetDistanceMultiplier = 1f;
         private float currentDistanceMultiplier = 1f;
+        // Inclinacion con la camara al minimo de distancia (0 = el zoom no cambia el angulo).
+        private float nearPitchDegrees;
 
         public Transform Target => target;
         /// <summary>Zoom aplicado ahora mismo: 1 es la distancia normal, menos es mas cerca.</summary>
@@ -97,6 +99,26 @@ namespace Vhaldren.Gameplay.CameraSystem
                 return Mathf.Atan2(relative.y, planar) * Mathf.Rad2Deg;
             }
         }
+
+        /// <summary>Inclinacion que se ve ahora mismo, contando lo que baja la vista al acercarse.</summary>
+        public float CurrentPitchDegrees
+        {
+            get
+            {
+                if (nearPitchDegrees <= 0f)
+                    return PitchDegrees;
+                float zoom = IsFinite(currentZoom) && currentZoom > 0f ? currentZoom : 1f;
+                float t = Mathf.InverseLerp(LowZoom(), HighZoom(), zoom);
+                return Mathf.Lerp(Mathf.Min(nearPitchDegrees, PitchDegrees), PitchDegrees, t);
+            }
+        }
+
+        /// <summary>
+        /// Al acercar la rueda, la vista baja hacia el horizonte (se ven puertas, montañas y
+        /// luna); al alejarla vuelve a la inclinacion normal. 0 lo desactiva.
+        /// </summary>
+        public void SetNearPitch(float degrees) =>
+            nearPitchDegrees = IsFinite(degrees) ? Mathf.Clamp(degrees, 0f, 89f) : 0f;
 
         /// <summary>Si es falso, el giro del jugador se ignora y la camara vuelve al angulo por defecto.</summary>
         public bool AllowRotation
@@ -351,6 +373,13 @@ namespace Vhaldren.Gameplay.CameraSystem
             if (currentDistanceMultiplier != 1f && IsFinite(currentDistanceMultiplier) && currentDistanceMultiplier > 0f)
                 zoom *= currentDistanceMultiplier;
             Vector3 relative = (SafeOffset() - SafeLookOffset()) * zoom;
+            if (nearPitchDegrees > 0f)
+            {
+                float pitch = CurrentPitchDegrees * Mathf.Deg2Rad;
+                Vector3 flat = new Vector3(relative.x, 0f, relative.z);
+                flat = flat.sqrMagnitude > 0.0001f ? flat.normalized : Vector3.back;
+                relative = (flat * Mathf.Cos(pitch) + Vector3.up * Mathf.Sin(pitch)) * relative.magnitude;
+            }
             if (currentYaw != 0f && IsFinite(currentYaw))
                 relative = Quaternion.Euler(0f, currentYaw, 0f) * relative;
             return relative;

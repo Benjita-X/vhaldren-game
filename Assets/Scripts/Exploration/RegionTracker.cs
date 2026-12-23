@@ -132,8 +132,12 @@ namespace Vhaldren.Gameplay.Exploration
             lightTint = Color.Lerp(lightTint, targetLightTint, blend);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Exponential;
-            RenderSettings.fogColor = fogColor;
-            RenderSettings.fogDensity = fogDensity;
+            // De noche la bruma de cada region se tiñe de azul y se cierra un poco.
+            float night = 1f - Vhaldren.Gameplay.World.DayNightCycle.Daylight;
+            Color nightFog = Color.Lerp(new Color(0.075f, 0.135f, 0.205f), fogColor * 0.42f, 0.35f);
+            nightFog.a = 1f;
+            RenderSettings.fogColor = Color.Lerp(fogColor, nightFog, night);
+            RenderSettings.fogDensity = Mathf.Lerp(fogDensity, fogDensity * 1.15f + 0.0015f, night);
         }
 
         private void LateUpdate()

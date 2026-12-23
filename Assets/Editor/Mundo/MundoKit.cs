@@ -70,6 +70,27 @@ namespace Vhaldren.EditorTools.Mundo
             { "Tejado", new Receta("castle_wall_slates", new Color(0.7f, 0.78f, 0.85f), 2.2f) },
             { "Tejado_rojo", new Receta("castle_wall_slates", new Color(1.0f, 0.55f, 0.45f), 2.2f) },
             { "Nieve", new Receta("castle_wall_varriation", new Color(1.35f, 1.4f, 1.5f), 5f, 0.35f) },
+            // Kit de la imagen meta (Tools/Blender/kit_meta.py): piedra parda y amarillenta con musgo.
+            { "Piedra_musgo", new Receta("castle_wall_slates", new Color(0.86f, 0.76f, 0.64f), 2.6f) },
+            { "Roca_musgo", new Receta("aerial_rocks_02", new Color(0.66f, 0.62f, 0.56f), 4.5f) },
+            { "Losa", new Receta("brown_mud_rocks_01", new Color(1.95f, 1.75f, 1.35f), 3.2f, 0.16f) },
+            { "Corteza_palida", new Receta("bark_brown_02", new Color(1.10f, 1.04f, 0.98f), 1.6f) },
+        };
+
+        /// <summary>Cuánto musgo lleva arriba una piedra y de qué color.</summary>
+        private struct Musgo
+        {
+            public float Cuanto; public Color Color;
+            public Musgo(float cuanto, Color color) { Cuanto = cuanto; Color = color; }
+        }
+
+        private static readonly Dictionary<string, Musgo> musgos = new Dictionary<string, Musgo>
+        {
+            { "Piedra_musgo", new Musgo(0.85f, new Color(0.30f, 0.38f, 0.16f)) },
+            { "Roca_musgo", new Musgo(0.95f, new Color(0.24f, 0.36f, 0.18f)) },
+            { "Losa", new Musgo(0.35f, new Color(0.34f, 0.40f, 0.17f)) },
+            { "Roca", new Musgo(0.45f, new Color(0.25f, 0.35f, 0.18f)) },
+            { "Piedra_tallada", new Musgo(0.40f, new Color(0.29f, 0.36f, 0.17f)) },
         };
 
         private static readonly Dictionary<string, Color> planos = new Dictionary<string, Color>
@@ -78,6 +99,8 @@ namespace Vhaldren.EditorTools.Mundo
             { "Tela_roja", new Color(0.45f, 0.05f, 0.06f) }, { "Tela_ocre", new Color(0.55f, 0.35f, 0.13f) },
             { "Tela_azul", new Color(0.12f, 0.2f, 0.42f) }, { "Hueso", new Color(0.78f, 0.73f, 0.62f) },
             { "Oro", new Color(0.85f, 0.65f, 0.2f) },
+            { "Hierro", new Color(0.10f, 0.105f, 0.12f) }, { "Cobre", new Color(0.62f, 0.32f, 0.16f) },
+            { "Tela_teal", new Color(0.04f, 0.33f, 0.36f) }, { "Carbon", new Color(0.05f, 0.045f, 0.045f) },
         };
 
         private static readonly Dictionary<string, Color> emisivos = new Dictionary<string, Color>
@@ -86,6 +109,8 @@ namespace Vhaldren.EditorTools.Mundo
             { "Runa_azul", new Color(0.3f, 0.8f, 1.6f) }, { "Luz_calida", new Color(1.5f, 0.85f, 0.35f) },
             { "Hongo_brillo", new Color(0.25f, 1.3f, 0.95f) }, { "Fuego_infernal", new Color(2.0f, 0.55f, 0.08f) },
             { "Lava", new Color(2.2f, 0.6f, 0.05f) }, { "Hielo", new Color(0.35f, 0.65f, 0.9f) },
+            { "Fuego_llama", new Color(3.0f, 1.25f, 0.35f) }, { "Fuego_nucleo", new Color(4.0f, 2.8f, 1.2f) },
+            { "Brasa", new Color(1.8f, 0.45f, 0.08f) }, { "Cristal_lunar", new Color(0.45f, 1.05f, 1.35f) },
         };
 
         public Material Mat(string nombre, Color? colorBlender = null)
@@ -101,7 +126,12 @@ namespace Vhaldren.EditorTools.Mundo
                 m = new Material(Shader.Find("Standard")) { name = clave };
                 AssetDatabase.CreateAsset(m, ruta);
             }
-            if (recetas.TryGetValue(clave, out Receta r) && Tex(r.Tex, out Texture2D col, out Texture2D nor))
+            if (clave == "Planta")
+            {
+                // El color y el viento vienen pintados en los vértices: un solo material para todas las plantas.
+                m.shader = Shader.Find("Vhaldren/Planta");
+            }
+            else if (recetas.TryGetValue(clave, out Receta r) && Tex(r.Tex, out Texture2D col, out Texture2D nor))
             {
                 m.shader = Shader.Find("Vhaldren/Triplanar");
                 m.SetTexture("_MainTex", col);
@@ -109,6 +139,9 @@ namespace Vhaldren.EditorTools.Mundo
                 m.SetColor("_Color", r.Tinte);
                 m.SetFloat("_Tile", r.Tile);
                 m.SetFloat("_Glossiness", r.Brillo);
+                bool conMusgo = musgos.TryGetValue(clave, out Musgo mu);
+                m.SetFloat("_Musgo", conMusgo ? mu.Cuanto : 0f);
+                if (conMusgo) m.SetColor("_MusgoColor", mu.Color);
             }
             else if (emisivos.TryGetValue(clave, out Color e))
             {
@@ -124,8 +157,8 @@ namespace Vhaldren.EditorTools.Mundo
                 Color c = planos.TryGetValue(clave, out Color pc) ? pc : (colorBlender ?? new Color(0.5f, 0.5f, 0.5f));
                 m.shader = Shader.Find("Standard");
                 m.SetColor("_Color", c);
-                m.SetFloat("_Glossiness", clave == "Metal" ? 0.45f : 0.12f);
-                m.SetFloat("_Metallic", clave == "Metal" || clave == "Oro" ? 0.7f : 0f);
+                m.SetFloat("_Glossiness", clave == "Metal" || clave == "Hierro" || clave == "Cobre" ? 0.45f : 0.12f);
+                m.SetFloat("_Metallic", clave == "Metal" || clave == "Oro" || clave == "Cobre" || clave == "Hierro" ? 0.7f : 0f);
             }
             m.enableInstancing = true;
             EditorUtility.SetDirty(m);

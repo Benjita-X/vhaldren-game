@@ -25,6 +25,9 @@ namespace Vhaldren.Gameplay.World
         private Color sunColor;
         private Quaternion sunRotation;
         private Color ambient;
+        private Color ambientSky;
+        private Color ambientEquator;
+        private Color ambientGround;
         private bool captured;
 
         public static DayNightCycle Active => active;
@@ -40,6 +43,16 @@ namespace Vhaldren.Gameplay.World
         /// <summary>Calidad extra de la esencia absorbida segun la hora.</summary>
         public static int EssenceQualityBonus =>
             active == null || !active.IsNight ? 0 : active.IsCrimsonMoon ? 30 : 15;
+
+        /// <summary>1 a pleno dia, 0 de noche cerrada. Sin ciclo activo es de dia.</summary>
+        public static float Daylight => active == null ? 1f : DaylightAt(active.Hour);
+
+        public static float DaylightAt(float hour) =>
+            Mathf.Clamp01(Mathf.Cos((hour - 13f) / 24f * Mathf.PI * 2f) * 0.85f + 0.5f);
+
+        /// <summary>Segundos que hay que adelantar el reloj para que el primer dia marque esa hora.</summary>
+        public static float SecondsForFirstDayHour(float hour) =>
+            Mathf.Repeat(hour - StartHour, 24f) / 24f * DaySeconds;
 
         public static float HourAt(float seconds) =>
             Mathf.Repeat(StartHour + Mathf.Max(0f, seconds) / DaySeconds * 24f, 24f);
@@ -89,7 +102,12 @@ namespace Vhaldren.Gameplay.World
                 sun.transform.rotation = sunRotation;
             }
             if (captured)
+            {
                 RenderSettings.ambientLight = ambient;
+                RenderSettings.ambientSkyColor = ambientSky;
+                RenderSettings.ambientEquatorColor = ambientEquator;
+                RenderSettings.ambientGroundColor = ambientGround;
+            }
         }
 
         private void Capture()
@@ -111,6 +129,9 @@ namespace Vhaldren.Gameplay.World
                 sunRotation = sun.transform.rotation;
             }
             ambient = RenderSettings.ambientLight;
+            ambientSky = RenderSettings.ambientSkyColor;
+            ambientEquator = RenderSettings.ambientEquatorColor;
+            ambientGround = RenderSettings.ambientGroundColor;
             captured = true;
         }
 
@@ -123,19 +144,31 @@ namespace Vhaldren.Gameplay.World
         private void ApplyLighting()
         {
             float hour = Hour;
-            // 1 a mediodia, 0 a medianoche, suavizado.
-            float daylight = Mathf.Clamp01(Mathf.Cos((hour - 13f) / 24f * Mathf.PI * 2f) * 0.85f + 0.5f);
+            float daylight = DaylightAt(hour);
             bool crimson = IsCrimsonMoon;
-            Color night = crimson ? new Color(0.75f, 0.25f, 0.3f) : new Color(0.45f, 0.55f, 0.85f);
+            // Noche de luna: azul profundo pero legible; el calor lo ponen faroles y braseros.
+            Color night = crimson ? new Color(0.95f, 0.36f, 0.38f) : new Color(0.50f, 0.68f, 1.00f);
             if (sun != null)
             {
-                sun.intensity = Mathf.Lerp(0.38f, sunIntensity, daylight);
+                sun.intensity = Mathf.Lerp(0.62f, sunIntensity, daylight);
                 sun.color = Color.Lerp(night, sunColor, daylight);
-                float angle = Mathf.Lerp(25f, 60f, daylight);
-                sun.transform.rotation = Quaternion.Euler(angle, hour / 24f * 360f, 0f);
+                // La luna queda al fondo del encuadre: recorta siluetas y deja ver el relieve.
+                float progress = Mathf.Repeat(hour - NightStart, 24f) / Mathf.Repeat(NightEnd - NightStart, 24f);
+                Quaternion moon = Quaternion.Euler(42f, Mathf.Lerp(128f, 205f, Mathf.Clamp01(progress)), 0f);
+                Quaternion day = Quaternion.Euler(60f, hour / 24f * 360f, 0f);
+                sun.transform.rotation = Quaternion.Slerp(moon, day, Mathf.SmoothStep(0f, 1f, daylight));
             }
-            RenderSettings.ambientLight = Color.Lerp(ambient * (crimson ? new Color(0.85f, 0.45f, 0.5f) : new Color(0.55f, 0.6f, 0.8f)),
-                ambient, daylight);
+            Color sky = crimson ? new Color(0.36f, 0.17f, 0.24f) : new Color(0.20f, 0.29f, 0.45f);
+            Color equator = crimson ? new Color(0.25f, 0.13f, 0.17f) : new Color(0.14f, 0.21f, 0.30f);
+            Color ground = crimson ? new Color(0.12f, 0.07f, 0.08f) : new Color(0.07f, 0.10f, 0.12f);
+            if (RenderSettings.ambientMode == UnityEngine.Rendering.AmbientMode.Trilight)
+            {
+                RenderSettings.ambientSkyColor = Color.Lerp(sky, ambientSky, daylight);
+                RenderSettings.ambientEquatorColor = Color.Lerp(equator, ambientEquator, daylight);
+                RenderSettings.ambientGroundColor = Color.Lerp(ground, ambientGround, daylight);
+            }
+            else
+                RenderSettings.ambientLight = Color.Lerp(sky, ambient, daylight);
         }
     }
 }

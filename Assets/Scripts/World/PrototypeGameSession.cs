@@ -20,6 +20,8 @@ namespace Vhaldren.Gameplay.World
     {
         /// <summary>Camara cenital de accion del mundo: inclinacion hacia abajo, en grados.</summary>
         public const float ActionCameraPitch = 54f;
+        private const float ActionCameraNearPitch = 31f;
+        private const float WorldFirstHour = 20.2f;
         /// <summary>Campo de vision vertical estrecho: aspecto casi isometrico.</summary>
         public const float ActionCameraFieldOfView = 40f;
 
@@ -107,7 +109,12 @@ namespace Vhaldren.Gameplay.World
                     player.gameObject.AddComponent<Vhaldren.Gameplay.Races.PlayerRace>()
                         .Configure(Vhaldren.Gameplay.Races.RaceSelection.Current);
                 if (GetComponent<DayNightCycle>() == null)
-                    gameObject.AddComponent<DayNightCycle>();
+                {
+                    DayNightCycle clock = gameObject.AddComponent<DayNightCycle>();
+                    // El mundo abierto se estrena al anochecer: es cuando mejor lucen sus faroles.
+                    if (Vhaldren.Gameplay.Exploration.WorldAtlas.Active != null)
+                        clock.SetElapsed(DayNightCycle.SecondsForFirstDayHour(WorldFirstHour));
+                }
                 if (player.GetComponent<SurvivalInventory>() != null &&
                     player.GetComponent<Vhaldren.Gameplay.Progression.PlayerEquipment>() == null)
                     player.gameObject.AddComponent<Vhaldren.Gameplay.Progression.PlayerEquipment>();
@@ -255,6 +262,8 @@ namespace Vhaldren.Gameplay.World
             worldCamera.ConfigureActionView(ActionCameraPitch, GameSettings.CameraDistance,
                 GameSettings.CameraDistanceMin, GameSettings.CameraDistanceMax,
                 ActionCameraFieldOfView, immediate);
+            if (Vhaldren.Gameplay.Exploration.WorldAtlas.Active != null)
+                worldCamera.SetNearPitch(ActionCameraNearPitch);
             worldCamera.AllowRotation = GameSettings.CameraRotation;
             worldCamera.LookAheadEnabled = GameSettings.CameraLookAhead;
             worldCamera.ObstructionTerrainOnly = true;
