@@ -399,7 +399,7 @@ namespace Vhaldren.EditorTools.Mundo
                 for (float z = -10.5f; z <= 10.5f; z += 3f)
                 {
                     float d = Mathf.Sqrt(x * x + z * z);
-                    if (d < 1.6f || d > 11.5f || r.NextDouble() < 0.08) continue;
+                    if (d < 1.6f || d > 11.5f || r.NextDouble() < 0.6) continue;
                     Vector2 q = new Vector2(c.x + x + (float)r.NextDouble() * 0.4f, c.z + z + (float)r.NextDouble() * 0.4f);
                     GameObject g = PonerEn(p, q.x, q.y, r.Next(4) * 90f + (float)r.NextDouble() * 12f, 0.95f, losas[r.Next(3)]);
                     if (g == null) return;

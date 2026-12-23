@@ -15,7 +15,7 @@ namespace Vhaldren.EditorTools.Mundo
     public static class MundoAuto
     {
         /// <summary>Subir este número cada vez que cambie el diseño, los modelos o el generador.</summary>
-        private const string Version = "021-1";
+        private const string Version = "021-2";
         private const string Sello = "Library/VhaldrenMundo.txt";
 
         static MundoAuto()

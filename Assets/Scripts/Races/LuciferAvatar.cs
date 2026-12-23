@@ -326,7 +326,7 @@ namespace Vhaldren.Gameplay.Races
                 block = new MaterialPropertyBlock();
             foreach (SkinnedMeshRenderer r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
-                if (r == null || (rig != null && r.transform.IsChildOf(rig)))
+                if (r == null || (rig != null && r.transform.IsChildOf(rig)) || r.name == AtuendoLinaje.NombreCuerpo)
                     continue;
                 r.GetPropertyBlock(block);
                 Color previous = block.HasColor(ColorId) ? block.GetColor(ColorId) :

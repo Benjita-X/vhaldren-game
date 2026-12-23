@@ -149,6 +149,7 @@ namespace Vhaldren.Gameplay.Races
         /// </summary>
         private void ApplyLineage(RaceId id, PlayerSpellbook book)
         {
+            AtuendoLinaje.Vestir(gameObject, id);   // cuerpo propio del linaje, con las animaciones de siempre
             LuciferAvatar avatar = GetComponent<LuciferAvatar>();
             if (id == RaceId.Lucifer)
             {
