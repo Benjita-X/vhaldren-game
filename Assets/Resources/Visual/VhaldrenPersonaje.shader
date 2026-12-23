@@ -45,7 +45,7 @@ Shader "Vhaldren/Personaje"
             o.Metallic = IN.datos.z;
             o.Smoothness = IN.datos.w;
             // Contraluz suave para que la figura se recorte de noche.
-            half borde = pow(1.0 - saturate(abs(normalize(IN.viewDir).z)), 3.0);
+            half borde = pow(1.0 - saturate(abs(IN.viewDir.z)), 3.0);
             o.Emission = c * IN.datos.x * 1.6 + c * borde * 0.22 + _EmissionColor.rgb;
         }
         ENDCG

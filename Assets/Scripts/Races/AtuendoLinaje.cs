@@ -260,6 +260,13 @@ namespace Vhaldren.Gameplay.Races
             var f = new float[nv * 16];
             Buffer.BlockCopy(d, p, f, 0, f.Length * 4);
             Buffer.BlockCopy(d, p + f.Length * 4, m.Indices, 0, ni * 4);
+            // Unity mira las caras en el sentido del reloj; el archivo viene al revés.
+            for (int i = 0; i + 2 < ni; i += 3)
+            {
+                int c = m.Indices[i + 1];
+                m.Indices[i + 1] = m.Indices[i + 2];
+                m.Indices[i + 2] = c;
+            }
             for (int i = 0, k = 0; i < nv; i++, k += 16)
             {
                 m.Vertices[i] = new Vector3(f[k], f[k + 1], f[k + 2]);
