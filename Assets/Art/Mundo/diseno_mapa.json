@@ -72,7 +72,9 @@
    "arboles": [
     "pino_a",
     "pino_b",
-    "abedul"
+    "abedul",
+    "arbol_teal",
+    "arbol_teal"
    ],
    "descripcion": "Pinar cerrado y húmedo sobre colinas escalonadas, con niebla baja entre los troncos y un lago oscuro en el centro. Lobos de bruma y cazadores furtivos. Paleta: verdes azulados, musgo y corteza casi negra."
   },
@@ -327,6 +329,109 @@
     "pino_nevado"
    ],
    "descripcion": "Las cumbres más altas del mundo (hasta 255 m), por encima de las nubes, en la esquina noroeste. Aquí cayó el Lucero hace mil años y aquí recupera sus alas. Solo se llega a pie por la Escalera del Lucero o volando. Centinelas del Heraldo. Paleta: azul noche, plata y blanco."
+  },
+  {
+   "id": "jardin_lunar",
+   "nombre": "Jardín de la Luna",
+   "bioma": "lunar",
+   "centro": {
+    "x": -190,
+    "z": -165
+   },
+   "radio": 150,
+   "alturaBase": 32,
+   "relieve": 14,
+   "rugosidad": 0.3,
+   "nivel": 1,
+   "colorNiebla": {
+    "r": 0.52,
+    "g": 0.66,
+    "b": 0.74
+   },
+   "densidadNiebla": 0.0045,
+   "texturas": [
+    "musgo_bosque",
+    "hojarasca",
+    "tierra_camino",
+    "grava"
+   ],
+   "densidadArboles": 34,
+   "arboles": [
+    "arbol_teal",
+    "arbol_lunar",
+    "arbol_teal",
+    "arbol_rojizo",
+    "arbol_teal"
+   ],
+   "descripcion": "El claro donde despierta Lucifer: hojas anchas azul verdosas, helechos, piedra con musgo y braseros que nadie recuerda haber encendido. Un portal de piedra enmarca la luna y el sendero hacia el Cruce."
+  },
+  {
+   "id": "bosque_ambar",
+   "nombre": "Bosque Ámbar",
+   "bioma": "otono",
+   "centro": {
+    "x": 335,
+    "z": 130
+   },
+   "radio": 155,
+   "alturaBase": 32,
+   "relieve": 14,
+   "rugosidad": 0.3,
+   "nivel": 1,
+   "colorNiebla": {
+    "r": 0.8,
+    "g": 0.62,
+    "b": 0.42
+   },
+   "densidadNiebla": 0.0045,
+   "texturas": [
+    "hojarasca",
+    "pasto_seco",
+    "tierra_camino",
+    "musgo_bosque"
+   ],
+   "densidadArboles": 40,
+   "arboles": [
+    "arbol_ambar",
+    "arbol_rojizo",
+    "arbol_ambar",
+    "roble_otono",
+    "arbol_rojizo"
+   ],
+   "descripcion": "Bosque de hojas de cobre y miel alrededor de Villa Ámbar. Siempre parece la última hora de la tarde."
+  },
+  {
+   "id": "valle_cristal",
+   "nombre": "Valle de Cristal",
+   "bioma": "cristal",
+   "centro": {
+    "x": 205,
+    "z": -170
+   },
+   "radio": 125,
+   "alturaBase": 32,
+   "relieve": 14,
+   "rugosidad": 0.3,
+   "nivel": 1,
+   "colorNiebla": {
+    "r": 0.48,
+    "g": 0.62,
+    "b": 0.86
+   },
+   "densidadNiebla": 0.0045,
+   "texturas": [
+    "musgo_bosque",
+    "grava",
+    "tierra_camino",
+    "hojarasca"
+   ],
+   "densidadArboles": 24,
+   "arboles": [
+    "arbol_lunar",
+    "arbol_teal",
+    "arbol_lunar"
+   ],
+   "descripcion": "Orillas del Lago Espejo, donde el agua ha dejado crecer cristales que guardan luz de luna."
   }
  ],
  "cordilleras": [
@@ -728,7 +833,8 @@
     }
    ],
    "anchura": 10,
-   "profundidad": 2.5
+   "profundidad": 2.5,
+   "garganta": 11.5
   },
   {
    "puntos": [
@@ -746,7 +852,8 @@
     }
    ],
    "anchura": 12,
-   "profundidad": 3
+   "profundidad": 3,
+   "garganta": 8
   },
   {
    "puntos": [
@@ -786,7 +893,8 @@
     }
    ],
    "anchura": 10,
-   "profundidad": 2.5
+   "profundidad": 2.5,
+   "garganta": 9
   },
   {
    "puntos": [
@@ -808,7 +916,8 @@
     }
    ],
    "anchura": 12,
-   "profundidad": 3
+   "profundidad": 3,
+   "garganta": 10
   },
   {
    "puntos": [
@@ -1497,6 +1606,39 @@
     }
    ],
    "anchura": 5
+  },
+  {
+   "puntos": [
+    {
+     "x": -132,
+     "z": -142
+    },
+    {
+     "x": -112,
+     "z": -118
+    },
+    {
+     "x": -90,
+     "z": -94
+    },
+    {
+     "x": -66,
+     "z": -80
+    },
+    {
+     "x": -22,
+     "z": -63
+    },
+    {
+     "x": -8,
+     "z": -42
+    },
+    {
+     "x": 0,
+     "z": -20
+    }
+   ],
+   "anchura": 6
   }
  ],
  "lugares": [
@@ -2591,6 +2733,32 @@
    "secreto": true,
    "descripcion": "Peldaños tallados en la cara norte de la cresta: un segundo camino a la Corona.",
    "recompensa": "Atajo a la Corona"
+  },
+  {
+   "id": "villa_ambar",
+   "nombre": "Villa Ámbar",
+   "tipo": "poblado",
+   "region": "bosque_ambar",
+   "posicion": {
+    "x": 345,
+    "z": 92
+   },
+   "secreto": false,
+   "descripcion": "Aldea de faroles bajo los árboles de cobre, a medio camino de la Meseta del Yunque.",
+   "recompensa": "Descanso y comercio"
+  },
+  {
+   "id": "aldea_faroles",
+   "nombre": "Aldea de los Faroles",
+   "tipo": "poblado",
+   "region": "llanos_cruce",
+   "posicion": {
+    "x": -20,
+    "z": -300
+   },
+   "secreto": false,
+   "descripcion": "Se levantó donde el camino del sur se parte hacia el bosque. Dejan las luces encendidas para quien vuelve de noche.",
+   "recompensa": "Descanso y comercio"
   }
  ],
  "campamentos": [

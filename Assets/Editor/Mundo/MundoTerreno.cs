@@ -16,6 +16,7 @@ namespace Vhaldren.EditorTools.Mundo
         {
             public Vector2[] P;
             public float[] Superficie; // ríos: altura del agua en cada punto
+            public float[] Hondura;    // ríos: metros que el agua corre por debajo del llano (garganta)
             public float Anchura, Altura, Profundidad;
             public float MinX, MinZ, MaxX, MaxZ;
 
@@ -84,6 +85,8 @@ namespace Vhaldren.EditorTools.Mundo
                     for (int i = 1; i < r.P.Length - 1; i++)
                         r.Superficie[i] = Math.Min(r.Superficie[i - 1], (r.Superficie[i - 1] + r.Superficie[i] * 2f + r.Superficie[i + 1]) * 0.25f);
             }
+            for (int i = 0; i < Rios.Count; i++) Encajonar(Rios[i], d.rios[i].garganta);
+            BuscarCruces();
 
             NivelLago = new float[d.lagos.Count];
             for (int i = 0; i < d.lagos.Count; i++)
@@ -116,6 +119,72 @@ namespace Vhaldren.EditorTools.Mundo
             foreach (PiedraDiseno p in d.piedrasViaje)
                 Explanadas.Add(new Explanada { C = p.posicion.V, Radio = 8f, Altura = Math.Max(Agua + 1.2f, AlturaBase(p.posicion.x, p.posicion.z)) });
             Explanadas.Add(new Explanada { C = d.inicio.V, Radio = 14f, Altura = Math.Max(Agua + 1.6f, AlturaBase(d.inicio.x, d.inicio.z)) });
+        }
+
+        /// <summary>
+        /// Garganta: el río baja unos metros por debajo del llano y las orillas pasan a ser
+        /// paredes (abajo el agua, arriba el camino y el bosque). Cerca del nacimiento sigue a ras.
+        /// </summary>
+        private void Encajonar(Linea r, float hondo)
+        {
+            int n = r.P.Length;
+            r.Hondura = new float[n];
+            if (hondo <= 0f) return;
+            float total = 0f;
+            for (int i = 1; i < n; i++) total += Vector2.Distance(r.P[i - 1], r.P[i]);
+            float s = 0f, prev = float.MaxValue;
+            for (int i = 0; i < n; i++)
+            {
+                if (i > 0) s += Vector2.Distance(r.P[i - 1], r.P[i]);
+                float antes = r.Superficie[i];
+                float baja = antes - hondo * MundoGeo.Smooth((s - 60f) / 120f);
+                baja = Math.Max(baja, Agua + 0.25f + 1.2f * (1f - s / Math.Max(1f, total)));
+                baja = Math.Min(Math.Min(baja, antes), prev - 0.004f);
+                r.Superficie[i] = baja;
+                r.Hondura[i] = antes - baja;
+                prev = baja;
+            }
+        }
+
+        /// <summary>Dónde cruza un camino un río (ahí va un puente y la garganta se estrecha).</summary>
+        public struct CruceRio { public Vector2 C, Dir; public int Camino, Rio; public float Superficie, Hondura; }
+
+        public readonly List<CruceRio> Cruces = new List<CruceRio>();
+
+        private void BuscarCruces()
+        {
+            for (int ci = 0; ci < Caminos.Count; ci++)
+                for (int ri = 0; ri < Rios.Count; ri++)
+                {
+                    Linea c = Caminos[ci], r = Rios[ri];
+                    float ultimo = -1000f;
+                    for (int i = 0; i < c.P.Length - 1; i++)
+                        for (int j = 0; j < r.P.Length - 1; j++)
+                        {
+                            if (!MundoGeo.Cruce(c.P[i], c.P[i + 1], r.P[j], r.P[j + 1], out float tc, out float tr)) continue;
+                            if (i + tc - ultimo < 3f) continue; // un solo puente por cruce
+                            ultimo = i + tc;
+                            Cruces.Add(new CruceRio
+                            {
+                                C = Vector2.Lerp(c.P[i], c.P[i + 1], tc),
+                                Dir = (c.P[i + 1] - c.P[i]).normalized,
+                                Camino = ci, Rio = ri,
+                                Superficie = Mathf.Lerp(r.Superficie[j], r.Superficie[j + 1], tr),
+                                Hondura = Mathf.Lerp(r.Hondura[j], r.Hondura[j + 1], tr)
+                            });
+                        }
+                }
+        }
+
+        private float DistanciaCruce(float x, float z)
+        {
+            float best = float.MaxValue;
+            foreach (CruceRio c in Cruces)
+            {
+                float dx = x - c.C.x, dz = z - c.C.y;
+                best = Math.Min(best, dx * dx + dz * dz);
+            }
+            return (float)Math.Sqrt(best);
         }
 
         private bool EsMeseta(float x, float z)
@@ -378,7 +447,20 @@ namespace Vhaldren.EditorTools.Mundo
                 {
                     float k = MundoGeo.Smooth(1f - (d - half) / orilla);
                     float objetivo = sup + 0.4f + (d - half) * 0.08f;
-                    if (h > objetivo) h = h + (objetivo - h) * k;
+                    float suave = h > objetivo ? h + (objetivo - h) * k : h;
+                    float g = Mathf.Clamp01((r.Hondura[seg] + (r.Hondura[seg + 1] - r.Hondura[seg]) * t) / 4f);
+                    if (g > 0f)
+                    {
+                        // pared casi vertical, con tramos tendidos por donde se puede bajar y subir
+                        float bajada = MundoGeo.Smooth((ruido2.Noise(x * 0.013f + 7f, z * 0.013f) - 0.12f) * 5f)
+                                       * MundoGeo.Smooth((DistanciaCruce(x, z) - 26f) / 14f);
+                        float ancho = 3.6f + ruido.Noise(x * 0.11f, z * 0.11f) * 1.1f + (orilla - 3f) * bajada;
+                        float rep = half + 0.9f + ruido2.Noise(x * 0.07f, z * 0.07f) * 0.7f;
+                        float pie = sup + 0.3f;
+                        float pared = h > pie ? pie + (h - pie) * MundoGeo.Smooth((d - rep) / ancho) : h;
+                        suave += (pared - suave) * g;
+                    }
+                    h = suave;
                 }
             }
 

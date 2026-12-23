@@ -20,7 +20,7 @@ namespace Vhaldren.EditorTools.Mundo
         public float densidadArboles; public List<string> arboles = new List<string>(); public string descripcion;
     }
 
-    [Serializable] public class LineaDiseno { public List<P2> puntos = new List<P2>(); public float altura; public float anchura; public float profundidad; }
+    [Serializable] public class LineaDiseno { public List<P2> puntos = new List<P2>(); public float altura; public float anchura; public float profundidad; public float garganta; }
     [Serializable] public class PasoDiseno { public P2 posicion; public float anchura; public string nombre; }
     [Serializable] public class LagoDiseno { public P2 centro; public float radio; public float profundidad; public string nombre; }
 

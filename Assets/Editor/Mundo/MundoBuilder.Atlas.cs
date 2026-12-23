@@ -17,6 +17,9 @@ namespace Vhaldren.EditorTools.Mundo
             {
                 case "pradera": return new Color(0.42f, 0.50f, 0.28f);
                 case "bosque": return new Color(0.20f, 0.32f, 0.18f);
+                case "lunar": return new Color(0.18f, 0.40f, 0.38f);
+                case "otono": return new Color(0.58f, 0.34f, 0.16f);
+                case "cristal": return new Color(0.30f, 0.42f, 0.58f);
                 case "pantano": return new Color(0.27f, 0.31f, 0.21f);
                 case "ruinas": return new Color(0.46f, 0.45f, 0.38f);
                 case "ceniza": return new Color(0.24f, 0.22f, 0.21f);

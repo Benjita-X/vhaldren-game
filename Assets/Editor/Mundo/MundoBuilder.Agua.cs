@@ -97,50 +97,60 @@ namespace Vhaldren.EditorTools.Mundo
             }
         }
 
-        /// <summary>Un puente (o vado) donde cada camino cruza un río.</summary>
+        /// <summary>Un puente donde cada camino cruza un río: de arco sobre las gargantas, bajo en los vados.</summary>
         private static void Puentes()
         {
             Transform padre = Hijo(props, "Puentes");
             int n = 0;
-            foreach (MundoTerreno.Linea c in T.Caminos)
-                foreach (MundoTerreno.Linea r in T.Rios)
+            foreach (MundoTerreno.CruceRio x in T.Cruces)
+            {
+                MundoTerreno.Linea c = T.Caminos[x.Camino], r = T.Rios[x.Rio];
+                float yaw = Mathf.Atan2(-x.Dir.y, x.Dir.x) * Mathf.Rad2Deg;
+                float medio = Mathf.Max(4f, r.Anchura) * 0.5f;
+                if (x.Hondura > 3f && K.Get("puente_arco") != null)
                 {
-                    float ultimo = -1000f;
-                    for (int i = 0; i < c.P.Length - 1; i++)
-                        for (int j = 0; j < r.P.Length - 1; j++)
-                        {
-                            if (!Cruce(c.P[i], c.P[i + 1], r.P[j], r.P[j + 1], out float tc, out float tr)) continue;
-                            Vector2 q = Vector2.Lerp(c.P[i], c.P[i + 1], tc);
-                            float recorrido = i + tc;
-                            if (recorrido - ultimo < 3f) continue; // un solo puente por cruce
-                            ultimo = recorrido;
-                            Vector2 d = (c.P[i + 1] - c.P[i]).normalized;
-                            float sup = r.Superficie[j] + (r.Superficie[j + 1] - r.Superficie[j]) * tr;
-                            float yaw = Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg;
-                            bool piedra = c.Anchura >= 6f;
-                            GameObject g = PonerEn(padre, q.x, q.y, yaw, 1f, piedra ? "puente_piedra" : "puente_madera", "puente_madera", "puente_piedra");
-                            if (g == null) continue;
-                            float largo = Mathf.Max(4f, r.Anchura) + 8f;
-                            float escala = Mathf.Max(1f, largo / (piedra ? 16f : 14f));
-                            g.transform.localScale = new Vector3(escala, 1f, 1f);
-                            g.transform.position = new Vector3(q.x, sup + 0.75f, q.y);
-                            g.name = "Puente";
-                            n++;
-                        }
+                    // de borde a borde de la garganta: el tablero queda a ras del camino
+                    Vector2 a = Borde(x.C, -x.Dir, medio, x.Superficie + x.Hondura * 0.5f, out float ha);
+                    Vector2 b = Borde(x.C, x.Dir, medio, x.Superficie + x.Hondura * 0.5f, out float hb);
+                    float largo = Vector2.Distance(a, b);
+                    Vector2 m = (a + b) * 0.5f;
+                    GameObject g = PonerEn(padre, m.x, m.y, yaw, 1f, "puente_arco");
+                    float inclinacion = Mathf.Atan2(hb - ha, largo) * Mathf.Rad2Deg;
+                    g.transform.position = new Vector3(m.x, (ha + hb) * 0.5f + 0.06f, m.y);
+                    g.transform.rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(0f, 0f, inclinacion);
+                    g.transform.localScale = new Vector3(largo / 20f, 1f, Mathf.Clamp(c.Anchura / 5.2f, 0.85f, 1.25f));
+                    g.name = "Puente de arco";
+                    for (int e = 0; e < 4; e++)
+                        LuzEn(g.transform, new Vector3(e < 2 ? -9.5f : 9.5f, 3.2f, e % 2 == 0 ? -2.55f : 2.55f), LuzFarol, 11f, 1.7f, null, 0.15f);
                 }
+                else
+                {
+                    bool piedra = c.Anchura >= 6f;
+                    GameObject g = PonerEn(padre, x.C.x, x.C.y, yaw, 1f, piedra ? "puente_piedra" : "puente_madera", "puente_madera", "puente_piedra");
+                    if (g == null) continue;
+                    float escala = Mathf.Max(1f, (medio * 2f + 8f) / (piedra ? 16f : 14f));
+                    g.transform.localScale = new Vector3(escala, 1f, 1f);
+                    g.transform.position = new Vector3(x.C.x, x.Superficie + 0.75f, x.C.y);
+                    g.name = "Puente";
+                }
+                n++;
+            }
             Debug.Log("[Vhaldren] Mapa: " + n + " puentes.");
         }
 
-        private static bool Cruce(Vector2 a, Vector2 b, Vector2 c, Vector2 d, out float t, out float u)
+        /// <summary>Primer punto firme al alejarse del agua: donde el suelo deja de subir.</summary>
+        private static Vector2 Borde(Vector2 c, Vector2 dir, float medio, float minimo, out float altura)
         {
-            Vector2 r = b - a, s = d - c;
-            float den = r.x * s.y - r.y * s.x;
-            t = u = 0f;
-            if (Mathf.Abs(den) < 1e-6f) return false;
-            Vector2 ac = c - a;
-            t = (ac.x * s.y - ac.y * s.x) / den;
-            u = (ac.x * r.y - ac.y * r.x) / den;
-            return t >= 0f && t <= 1f && u >= 0f && u <= 1f;
+            float d = medio + 1.5f;
+            for (; d < medio + 14f; d += 0.5f)
+            {
+                Vector2 q = c + dir * d, s = c + dir * (d + 1.5f);
+                float h = AlturaRejilla(q.x, q.y);
+                if (h > minimo && AlturaRejilla(s.x, s.y) - h < 0.35f) break;
+            }
+            Vector2 p = c + dir * (d + 0.4f);
+            altura = AlturaRejilla(p.x, p.y);
+            return p;
         }
 
         private static void ObjetoAgua(string nombre, List<Vector3> v, List<Color> c, List<int> tri, Material m)

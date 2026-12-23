@@ -20,8 +20,8 @@ namespace Vhaldren.EditorTools.Mundo
         {
             new CapaDef("pasto", 9f, "forest_leaves_02", new Color(0.55f, 0.72f, 0.42f), new Color(0.30f, 0.38f, 0.20f)),
             new CapaDef("pasto_seco", 9f, "brown_mud_rocks_01", new Color(1.05f, 0.95f, 0.68f), new Color(0.48f, 0.42f, 0.26f)),
-            new CapaDef("musgo_bosque", 7f, "forest_leaves_02", new Color(0.62f, 0.74f, 0.55f), new Color(0.20f, 0.28f, 0.17f)),
-            new CapaDef("tierra_camino", 6f, "brown_mud_rocks_01", new Color(0.92f, 0.84f, 0.72f), new Color(0.44f, 0.36f, 0.27f)),
+            new CapaDef("musgo_bosque", 7f, "forest_leaves_02", new Color(0.46f, 0.68f, 0.55f), new Color(0.20f, 0.28f, 0.17f)),
+            new CapaDef("tierra_camino", 6f, "brown_mud_rocks_01", new Color(1.05f, 0.78f, 0.62f), new Color(0.44f, 0.36f, 0.27f)),
             new CapaDef("roca_acantilado", 11f, "aerial_rocks_02", new Color(0.78f, 0.78f, 0.8f), new Color(0.40f, 0.40f, 0.41f)),
             new CapaDef("nieve", 12f, "castle_wall_varriation", new Color(1.45f, 1.5f, 1.6f), new Color(0.86f, 0.88f, 0.92f)),
             new CapaDef("ceniza_volcanica", 8f, "dark_rock", new Color(0.5f, 0.48f, 0.48f), new Color(0.20f, 0.19f, 0.19f)),
@@ -29,7 +29,7 @@ namespace Vhaldren.EditorTools.Mundo
             new CapaDef("arena", 8f, "brown_mud_rocks_01", new Color(1.25f, 1.15f, 0.92f), new Color(0.66f, 0.60f, 0.45f)),
             new CapaDef("tierra_roja", 8f, "dark_rock", new Color(1.0f, 0.55f, 0.46f), new Color(0.45f, 0.20f, 0.16f)),
             new CapaDef("grava", 6f, "cobblestone_floor_08", new Color(0.9f, 0.88f, 0.84f), new Color(0.42f, 0.40f, 0.37f)),
-            new CapaDef("hojarasca", 5f, "forest_leaves_02", new Color(0.9f, 0.78f, 0.62f), new Color(0.32f, 0.25f, 0.16f)),
+            new CapaDef("hojarasca", 5f, "forest_leaves_02", new Color(1.05f, 0.76f, 0.50f), new Color(0.32f, 0.25f, 0.16f)),
         };
 
         private static readonly Dictionary<string, string> sinonimos = new Dictionary<string, string>
@@ -96,8 +96,8 @@ namespace Vhaldren.EditorTools.Mundo
             terreno.treeBillboardDistance = 210f;
             terreno.treeCrossFadeLength = 10f;
             terreno.treeMaximumFullLODCount = 400;
-            terreno.detailObjectDistance = 70f;
-            terreno.detailObjectDensity = 0.75f;
+            terreno.detailObjectDistance = 62f;
+            terreno.detailObjectDensity = 1f;
             terreno.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.TwoSided;
             // Los árboles con CapsuleCollider en su prefab ya generan colisión en el TerrainCollider.
 
@@ -351,8 +351,11 @@ namespace Vhaldren.EditorTools.Mundo
         {
             switch (bioma)
             {
-                case "bosque": return new[] { "helecho", "hongos_brillo", "tocon", "tronco_caido", "roca_musgo", "helecho" };
-                case "pradera": return new[] { "flores_a", "hierba_alta", "roca_a", "flores_a", "arbusto_a" };
+                case "bosque": return new[] { "helecho_denso", "hongos_brillo", "tocon", "tronco_caido", "piedra_musgo_a", "piedra_musgo_c", "borde_denso" };
+                case "lunar": return new[] { "borde_denso", "piedra_musgo_a", "piedra_musgo_b", "hongos_brillo", "borde_denso", "piedra_musgo_c", "tocon" };
+                case "otono": return new[] { "tocon", "tronco_caido", "piedra_musgo_a", "piedra_musgo_c", "arbusto_a" };
+                case "cristal": return new[] { "cristal_lunar", "piedra_musgo_b", "cristal_lunar", "piedra_musgo_a", "borde_denso" };
+                case "pradera": return new[] { "flores_a", "hierba_alta", "piedra_musgo_a", "flores_a", "arbusto_a", "piedra_musgo_c" };
                 case "pantano": return new[] { "juncos", "juncos", "tocon", "roca_musgo", "helecho" };
                 case "meseta": return new[] { "cactus_a", "cactus_b", "arbusto_seco", "roca_meseta", "roca_plana" };
                 case "ceniza": return new[] { "fumarola", "roca_volcanica_a", "roca_volcanica_b", "grieta_lava", "huesos" };
@@ -374,7 +377,114 @@ namespace Vhaldren.EditorTools.Mundo
 
         private static string Alias(string n) => aliasArboles.TryGetValue(n, out string a) ? a : n;
 
+        // ---------------------------------------------------------------- hierba, plantas y flores del suelo
+        /// <summary>Plantas del suelo: mallas instanciadas del kit, cada una con su mancha y su bioma.</summary>
+        private static readonly string[] matas =
+        {
+            "mata_verde", "mata_dorada", "mata_lunar", "mata_otono", "planta_hojon_a", "planta_hojon_b", "helecho_denso",
+            "flores_blancas", "flores_amarillas", "flores_lunares"
+        };
+
         private static void Detalles(TerrainData td)
+        {
+            UsarConteo(td);
+            List<DetailPrototype> protos = new List<DetailPrototype>();
+            List<int> cual = new List<int>();
+            for (int i = 0; i < matas.Length; i++)
+            {
+                GameObject p = K.Get(matas[i]);
+                if (p == null) continue;
+                bool grande = i >= 4 && i <= 6;
+                DetailPrototype d = new DetailPrototype
+                {
+                    prototype = p, usePrototypeMesh = true, useInstancing = true, renderMode = DetailRenderMode.VertexLit,
+                    minWidth = grande ? 0.75f : 0.85f, maxWidth = grande ? 1.35f : 1.45f, minHeight = grande ? 0.8f : 0.75f, maxHeight = grande ? 1.4f : 1.35f,
+                    healthyColor = Color.white, dryColor = new Color(0.86f, 0.88f, 0.8f), noiseSpread = 0.25f
+                };
+                if (!d.Validate(out string motivo))
+                {
+                    Debug.LogWarning("[Vhaldren] Planta de suelo " + matas[i] + " descartada: " + motivo);
+                    continue;
+                }
+                protos.Add(d);
+                cual.Add(i);
+            }
+            if (protos.Count == 0) { DetallesPlanos(td); return; }
+            td.detailPrototypes = protos.ToArray();
+
+            int res = ResDetalle;
+            int[][,] capa = new int[matas.Length][,];
+            for (int i = 0; i < matas.Length; i++) capa[i] = new int[res, res];
+            RegionDiseno[] regs = T.Regiones;
+            Parallel.For(0, res, zi =>
+            {
+                float[] w = new float[regs.Length];
+                float[] m = new float[matas.Length];
+                float z = -T.Mitad + T.Tam * (zi + 0.5f) / res;
+                System.Random rr = new System.Random(zi * 7919);
+                for (int xi = 0; xi < res; xi++)
+                {
+                    float x = -T.Mitad + T.Tam * (xi + 0.5f) / res;
+                    float h = AlturaRejilla(x, z);
+                    if (h < T.Agua + 0.4f || h > T.HMax * 0.5f) continue;
+                    if (Pendiente(x, z) > 30f) continue;
+                    if (T.NivelAguaEn(x, z, h - 0.35f) > float.MinValue) continue;
+                    float dc = T.DistanciaCamino(x, z);
+                    if (dc < 0.7f) continue;
+                    float de = T.DistanciaExplanada(x, z);
+                    T.Pesos(x, z, w);
+                    Array.Clear(m, 0, m.Length);
+                    for (int k = 0; k < regs.Length; k++)
+                        if (w[k] > 0.02f) Manto(regs[k].bioma, w[k], m);
+                    // claros y manchas; junto al camino el borde siempre va tupido
+                    float mancha = MundoGeo.Smooth((T.Ruido(x, z, 0.03f) + 0.3f) * 2.2f);
+                    float hojas = MundoGeo.Smooth((T.Ruido(x + 510f, z - 220f, 0.045f) + 0.05f) * 3f);
+                    float flor = MundoGeo.Smooth((T.Ruido(x - 330f, z + 90f, 0.05f) - 0.08f) * 4f);
+                    float borde = MundoGeo.Smooth(1f - (dc - 0.7f) / 7f);
+                    float pisado = de < 0f ? MundoGeo.Smooth(1f + (de + 4f) / 14f) * 0.55f : 1f; // plazas despejadas
+                    for (int i = 0; i < m.Length; i++)
+                    {
+                        if (m[i] <= 0f) continue;
+                        float f = i < 4 ? 0.25f + mancha : i < 7 ? hojas * 0.8f + borde * 1.5f : flor * 1.5f + borde * 0.5f;
+                        capa[i][zi, xi] = Math.Min(12, (int)(m[i] * f * pisado + rr.NextDouble()));
+                    }
+                }
+            });
+            for (int i = 0; i < cual.Count; i++) td.SetDetailLayer(0, 0, i, capa[cual[i]]);
+        }
+
+        /// <summary>Plantas por celda de 2 x 2 m que aporta cada bioma (en el orden de matas).</summary>
+        private static void Manto(string bioma, float w, float[] m)
+        {
+            float[] a;
+            switch (bioma)
+            {
+                //                         verde dorada lunar otoño hojónA hojónB helecho blancas amarillas lunares
+                case "lunar": a = new[] { 1.4f, 0f, 2.6f, 0f, .75f, .85f, .85f, .55f, .3f, .3f }; break;
+                case "bosque": a = new[] { 2.2f, 0f, .9f, .2f, .4f, .5f, .9f, .3f, .1f, 0f }; break;
+                case "otono": a = new[] { .4f, 1.4f, 0f, 2.6f, 0f, .15f, .6f, 0f, .5f, 0f }; break;
+                case "cristal": a = new[] { .8f, 0f, 3f, 0f, .3f, .4f, .4f, .2f, 0f, .9f }; break;
+                case "pradera": a = new[] { 2.6f, 1.1f, .3f, 0f, .18f, .25f, .3f, .4f, .45f, 0f }; break;
+                case "pantano": a = new[] { 1.9f, .4f, .5f, 0f, .4f, .4f, .5f, 0f, 0f, .15f }; break;
+                case "ruinas": a = new[] { 1.4f, 1.1f, .2f, 0f, .15f, .2f, .3f, .2f, .2f, 0f }; break;
+                case "costa": a = new[] { .5f, 1.7f, 0f, 0f, 0f, .05f, .05f, .05f, .2f, 0f }; break;
+                case "meseta": a = new[] { 0f, 1.6f, 0f, .3f, 0f, 0f, 0f, 0f, .1f, 0f }; break;
+                case "carmesi": a = new[] { 0f, .4f, 0f, 1.2f, 0f, 0f, 0f, 0f, 0f, 0f }; break;
+                case "nieve": case "cumbres": a = new[] { 0f, .3f, .15f, 0f, 0f, 0f, 0f, 0f, 0f, .05f }; break;
+                default: return;
+            }
+            for (int i = 0; i < a.Length; i++) m[i] += a[i] * w;
+        }
+
+        /// <summary>Unity 2022.2 o posterior: los números de cada capa son plantas por celda y no porcentaje cubierto.</summary>
+        private static void UsarConteo(TerrainData td)
+        {
+            System.Reflection.MethodInfo f = typeof(TerrainData).GetMethod("SetDetailScatterMode");
+            if (f != null) f.Invoke(td, new[] { Enum.Parse(f.GetParameters()[0].ParameterType, "InstanceCountMode") });
+        }
+
+        /// <summary>Respaldo si las mallas no sirven: la hierba plana de antes.</summary>
+        private static void DetallesPlanos(TerrainData td)
         {
             Texture2D verde = K.TexturaPasto("pasto_mata_verde", new Color(0.2f, 0.3f, 0.12f), new Color(0.45f, 0.55f, 0.25f), 3);
             Texture2D seco = K.TexturaPasto("pasto_mata_seca", new Color(0.36f, 0.32f, 0.16f), new Color(0.7f, 0.62f, 0.36f), 9);
@@ -440,7 +550,8 @@ namespace Vhaldren.EditorTools.Mundo
                 case "ceniza": op = new[] { "acantilado_volcanico", "roca_volcanica_b", "pilar_roca" }; break;
                 case "carmesi": op = new[] { "acantilado_rojo", "roca_roja", "pilar_roca" }; break;
                 case "meseta": op = new[] { "roca_meseta", "acantilado_rojo", "acantilado_esquina" }; break;
-                default: op = new[] { "acantilado_a", "acantilado_b", "acantilado_esquina", "pilar_roca" }; break;
+                case "costa": op = new[] { "acantilado_a", "acantilado_b", "acantilado_esquina", "pilar_roca" }; break;
+                default: op = new[] { "risco_musgo_a", "risco_musgo_b", "risco_musgo_c" }; break;
             }
             return K.Get(op[r.Next(op.Length)]);
         }
@@ -453,7 +564,7 @@ namespace Vhaldren.EditorTools.Mundo
                 case "nieve": case "cumbres": op = new[] { "roca_nieve_a", "roca_nieve_b", "roca_d" }; break;
                 case "ceniza": op = new[] { "roca_volcanica_a", "roca_volcanica_b" }; break;
                 case "carmesi": op = new[] { "roca_roja", "roca_oscura" }; break;
-                case "bosque": case "pantano": op = new[] { "roca_musgo", "roca_c", "rocas_grupo" }; break;
+                case "bosque": case "pantano": case "lunar": case "otono": case "cristal": case "pradera": op = new[] { "piedra_musgo_a", "piedra_musgo_b", "piedra_musgo_c" }; break;
                 default: op = new[] { "roca_c", "roca_d", "rocas_grupo", "arco_roca" }; break;
             }
             return K.Get(op[r.Next(op.Length)]);

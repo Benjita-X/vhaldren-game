@@ -91,7 +91,7 @@ namespace Vhaldren.EditorTools.Mundo
         private static void Poblado(Transform p, Vector3 c, System.Random r, bool conTablon)
         {
             PonerEn(p, c.x, c.z, 0f, 1f, "pozo");
-            Anillo(p, c, r, 4, 7f, 0.2f, false, 1f, "farol");
+            IluminarPueblo(p, c, r);
             string[] casas = { "casa_a", "casa_b", "casa_a", "taberna", "casa_b", "casa_a", "casa_b", "casa_a", "casa_a" };
             int n = 7 + r.Next(3);
             float a0 = (float)(r.NextDouble() * Math.PI * 2);
@@ -103,6 +103,7 @@ namespace Vhaldren.EditorTools.Mundo
                 if (T.DistanciaCamino(q.x, q.z) < 6f) { q = c + new Vector3(Mathf.Cos(a + 0.35f) * rr, 0f, Mathf.Sin(a + 0.35f) * rr); }
                 if (T.DistanciaCamino(q.x, q.z) < 5f) continue;
                 PonerEn(p, q.x, q.z, Yaw(q, c), 1f, casas[i % casas.Length]);
+                FarolDeCasa(p, q, c, 6.5f);
                 // detalles junto a cada casa
                 Vector3 lado = q + (c - q).normalized * 5f + Desfase(r, 1f, 3f);
                 PonerEn(p, lado.x, lado.z, (float)(r.NextDouble() * 360), 1f, r.NextDouble() < 0.5 ? "caja" : "carreta");
@@ -144,7 +145,13 @@ namespace Vhaldren.EditorTools.Mundo
                 Vector3 q = c - mejor * (8f + i * 2f) + Vector3.Cross(mejor, Vector3.up) * (i - 1) * 11f;
                 PonerEn(p, q.x, q.z, Yaw(q, muelle), 1f, i == 1 ? "taberna" : "casa_a");
             }
-            Anillo(p, c, r, 5, 9f, 0.5f, false, 1f, "caja", "carreta", "farol");
+            Anillo(p, c, r, 5, 9f, 0.5f, false, 1f, "caja", "carreta", "barril");
+            for (int i = 0; i < 7; i++)
+            {
+                float a = i * Mathf.PI * 2f / 7f;
+                Vector2 q = new Vector2(c.x + Mathf.Cos(a) * 14f, c.z + Mathf.Sin(a) * 14f);
+                if (AlturaRejilla(q.x, q.y) > T.Agua + 0.5f && T.DistanciaCamino(q.x, q.y) > 0.6f) Farol(p, q.x, q.y, YawDe(new Vector2(c.x, c.z) - q));
+            }
             Fogata(p, c + Desfase(r, 4f, 6f));
         }
 
@@ -303,15 +310,7 @@ namespace Vhaldren.EditorTools.Mundo
         {
             GameObject f = PonerEn(p, q.x, q.z, 0f, 1f, "hoguera");
             if (f == null) return;
-            GameObject luz = new GameObject("Luz de la hoguera");
-            luz.transform.SetParent(f.transform, false);
-            luz.transform.localPosition = Vector3.up * 1.2f;
-            Light l = luz.AddComponent<Light>();
-            l.type = LightType.Point;
-            l.color = new Color(1f, 0.55f, 0.2f);
-            l.range = 9f;
-            l.intensity = 1.6f;
-            l.shadows = LightShadows.None;
+            LuzEn(f.transform, Vector3.up * 1.2f, LuzFuego, 12f, 2f, null, 0.4f);
         }
 
         // ================================================================ cofres, lápidas y recursos

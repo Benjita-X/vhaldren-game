@@ -96,6 +96,19 @@ namespace Vhaldren.EditorTools.Mundo
 
         public static float Clamp01(float t) => t < 0f ? 0f : (t > 1f ? 1f : t);
 
+        /// <summary>¿Se cortan los segmentos AB y CD? t y u dicen en qué parte de cada uno.</summary>
+        public static bool Cruce(UnityEngine.Vector2 a, UnityEngine.Vector2 b, UnityEngine.Vector2 c, UnityEngine.Vector2 d, out float t, out float u)
+        {
+            UnityEngine.Vector2 r = b - a, s = d - c;
+            float den = r.x * s.y - r.y * s.x;
+            t = u = 0f;
+            if (UnityEngine.Mathf.Abs(den) < 1e-6f) return false;
+            UnityEngine.Vector2 ac = c - a;
+            t = (ac.x * s.y - ac.y * s.x) / den;
+            u = (ac.x * r.y - ac.y * r.x) / den;
+            return t >= 0f && t <= 1f && u >= 0f && u <= 1f;
+        }
+
         /// <summary>Distancia de (px,pz) al segmento AB y parametro t del punto mas cercano.</summary>
         public static float DistSeg(float px, float pz, float ax, float az, float bx, float bz, out float t)
         {

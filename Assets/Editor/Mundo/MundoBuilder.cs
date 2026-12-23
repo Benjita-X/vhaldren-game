@@ -92,7 +92,9 @@ namespace Vhaldren.EditorTools.Mundo
             CrearAgua();
             Puentes();
             Paso("agua y puentes", t0);
+            puestosLuz.Clear();
             Lugares();
+            VestirCaminos();
             Paso("lugares", t0);
             Campamentos();
             Jefes();
