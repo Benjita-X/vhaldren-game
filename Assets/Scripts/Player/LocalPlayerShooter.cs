@@ -311,6 +311,23 @@ namespace Vhaldren.Gameplay.Player
             Vector3 origin = shotOrigin != null
                 ? shotOrigin.position
                 : transform.position + Vector3.up * 0.65f;
+            // Combate en plano: un enemigo en la linea de tiro vista desde arriba (hasta el
+            // cursor) y visible en linea recta es el objetivo aunque este en otro relieve.
+            bool lockedOnTarget = false;
+            if (CombatPlane.TryPlanarDirection(origin, aimPoint, out Vector3 planar))
+            {
+                Vector3 planarOffset = aimPoint - origin;
+                planarOffset.y = 0f;
+                float planarRange = Mathf.Min(SafeMaxRange(), planarOffset.magnitude + AimSurfaceMargin);
+                if (CombatPlane.TryFindTarget(origin, planar, planarRange, 0.3f,
+                        CombatPlane.DefaultVerticalReach, aimLayers, transform, null,
+                        out CombatPlane.Target target))
+                {
+                    aimPoint = target.AimPoint;
+                    lockedOnTarget = true;
+                }
+            }
+
             Vector3 direction = aimPoint - origin;
             if (direction.sqrMagnitude <= 0.0001f)
                 return false;
@@ -330,7 +347,7 @@ namespace Vhaldren.Gameplay.Player
                 float safeDamage = float.IsNaN(testDamage) || float.IsInfinity(testDamage)
                     ? 0f : Mathf.Max(0f, testDamage);
                 Vector3 launch = BallisticDirection(origin, aimPoint, Mathf.Max(1f, arrowSpeed),
-                    Mathf.Max(0f, arrowGravity), direction);
+                    Mathf.Max(0f, arrowGravity), direction, !lockedOnTarget);
                 PhysicalArrowProjectile arrow = PhysicalArrowProjectile.Spawn(
                     transform, origin, launch, safeDamage,
                     Mathf.Max(1f, arrowSpeed), SafeMaxRange(), this,
@@ -456,10 +473,11 @@ namespace Vhaldren.Gameplay.Player
         /// apunta 0,9 m por encima; si el objetivo esta fuera de alcance, tiro directo.
         /// </summary>
         public static Vector3 BallisticDirection(Vector3 origin, Vector3 aimPoint, float speed,
-            float gravityScale, Vector3 fallback)
+            float gravityScale, Vector3 fallback, bool liftGroundPoint = true)
         {
             Vector3 target = aimPoint;
-            if (target.y < origin.y - 0.3f)
+            // Un punto de suelo se sube al pecho; un objetivo fijado ya es un punto del cuerpo.
+            if (liftGroundPoint && target.y < origin.y - 0.3f)
                 target.y = Mathf.Max(target.y + 0.9f, origin.y - 0.35f);
             Vector3 planar = target - origin;
             planar.y = 0f;

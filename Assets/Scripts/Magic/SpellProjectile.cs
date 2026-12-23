@@ -60,7 +60,8 @@ namespace Vhaldren.Gameplay.Magic
             caster = owner;
             spell = definition;
             power = spellPower;
-            heading.y = 0f;
+            // La direccion puede inclinarse: el lanzador ya corrige la altura hacia un
+            // objetivo en otro relieve (CombatPlane). Sin objetivo llega horizontal.
             direction = heading.sqrMagnitude > 0.0001f ? heading.normalized : Vector3.forward;
             travelled = 0f;
             done = false;
